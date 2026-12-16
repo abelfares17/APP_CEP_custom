@@ -1,0 +1,26 @@
+# Environnement virtuel
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Données et sorties générées
+data/stl10_binary
+data/targets/*
+!data/targets/.gitkeep
+data/tiles/*
+!data/tiles/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

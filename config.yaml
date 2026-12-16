@@ -1,0 +1,46 @@
+target_path: "data/targets/target_glucks.jpg"
+stl10_bin: "data/stl10_binary/unlabeled_X.bin"
+max_tiles: null              # TOUTES les 100 000 tuiles STL-10 (le plus gros levier qualité !)
+target_max_side: null
+output_dir: "outputs/best_glucks"
+save_debug: true
+
+tiler: "voronoi_cvt"
+extractor: "lab_gradient"
+assigner: "cep"
+assembler: "direct"
+
+# Phase 1 — Découpage adaptatif
+tiling:
+  num_cells: 2200
+  rho_0: 0.35                # Fond blanc compact sans toile
+  beta_edge: 1.5
+  beta_saliency: 2.2         # Concentre finement les cellules sur le visage/yeux/bouche
+  sigma_edge: 8.0            # Halos de contours un peu plus précis sur les traits
+  lloyd_iters: 80            # Convergence propre des centroïdes
+  lloyd_tol: 0.15
+  seed: 42
+
+# Phase 2 — Extraction CIELAB + Gradients
+extraction:
+  proxy_size: 16             # Optimal sur 500x643 (taille moyenne d'une cellule ~12x12 px)
+  hist_bins: 15
+  num_clusters: 300          # Calibré pour n = 100 000 (~330 tuiles très proches / cluster)
+  grad_weight: 0.15          # Aligne sourcils/contours sans trop sacrifier la teinte brute
+  seed: 42
+
+# Phase 3 — Assignation CEP étendu
+assignment:
+  n_redu: 2                  # Diversité quasi maximale (possible grâce aux 100 000 tuiles !)
+  neighbor_order: 2          # Interdit les répétitions sur 2 anneaux de voisins (fond/veste)
+  alpha: 0.75                # Ratio optimal (He et al., 2018)
+  saliency_weight: 1.5       # Priorise fortement le budget d'optimisation sur le visage
+  max_evaluations: 3000000   # ~1 360 essais / cellule (~7-10 s en Numba !)
+  seed: 42
+
+# Phase 4 — Pour quand Monge-Kantorovitch sera implémentée
+assembly:
+  mk_reg_eps: 1.0e-5
+  color_strength: 0.75       # 0.75-0.85 pour un portrait naturel mais fidèle
+  gpct_lambda: 1.0
+  draw_borders: false
