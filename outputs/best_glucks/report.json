@@ -1,0 +1,28 @@
+{
+  "methods": {
+    "tiler": "voronoi_cvt",
+    "extractor": "lab_gradient",
+    "assigner": "cep",
+    "assembler": "direct"
+  },
+  "num_cells": 2200,
+  "num_tiles": 100000,
+  "metrics": {
+    "mae_rgb": 0.1153416633605957,
+    "mean_delta_e": 15.163983345031738,
+    "psnr_db": 15.480441727543772,
+    "mean_cell_fitness": 0.053391437977552414,
+    "unique_tiles_used": 1440.0,
+    "uniqueness_ratio": 0.6545454545454545,
+    "max_tile_usage": 2.0,
+    "global_violations": 0.0,
+    "local_collisions": 0.0
+  },
+  "timings": {
+    "phase1_tiling_s": 3.7321236659772694,
+    "phase2_extraction_s": 21.01462404197082,
+    "phase3_assignment_s": 5.629453707952052,
+    "phase4_assembly_s": 0.5445196251384914,
+    "total_s": 30.920721041038632
+  }
+}

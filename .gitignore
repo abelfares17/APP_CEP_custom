@@ -18,6 +18,7 @@ data/targets/*
 data/tiles/*
 !data/tiles/.gitkeep
 outputs/*
+!outputs/best_glucks
 !outputs/.gitkeep
 
 # OS / IDE
